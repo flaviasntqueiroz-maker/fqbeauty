@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fqbeauty — Loja de Maquiagem Online</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23a64d5e%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-size=%2734%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3EF%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Descubra maquiagens selecionadas de alta performance, monte sua sacola com escolha de tons e envie seu pedido direto pelo WhatsApp." />
+    <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #f9f6f2;
+      --card: #ffffff;
+      --card-border: #ebe4dc;
+      --border: #e2d8ce;
+      --foreground: #231c1a;
+      --muted-foreground: #6e6059;
+    }
+    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    .font-serif-editorial { font-family: "Playfair Display", Georgia, serif !important; }
+  </style>
+  <style>
+    .font-serif-editorial { font-family: Georgia, "Times New Roman", Cambria, serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .accent-rosewood { background-color: #a64d5e; color: #ffffff; }
+    .accent-rosewood:hover { background-color: #8f3f4f; }
+    .text-rosewood { color: #b8586b; }
+    .border-rosewood { border-color: #a64d5e; }
+    .bg-rosewood-soft { background-color: rgba(166, 77, 94, 0.11); }
+    .btn-whatsapp { background-color: #16a34a; color: #ffffff; }
+    .btn-whatsapp:hover { background-color: #15803d; }
+    .text-champagne { color: #b89365; }
+    .hero-scrim {
+      background: linear-gradient(90deg, rgba(24, 18, 16, 0.86) 0%, rgba(24, 18, 16, 0.68) 45%, rgba(24, 18, 16, 0.18) 100%);
+    }
+    @media (max-width: 639px) {
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(24, 18, 16, 0.78) 0%, rgba(24, 18, 16, 0.62) 60%, rgba(24, 18, 16, 0.48) 100%);
+      }
+    }
+    .swatch-btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-active {
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 4px #a64d5e;
+      transform: scale(1.06);
+    }
+    .card-hover { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(166, 77, 94, 0.45);
+      box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.2);
+    }
+    .product-img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-hover:hover .product-img { transform: scale(1.045); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .drawer-panel { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-pop { animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wa-bubble {
+      background-color: #dcf8c6;
+      color: #142214;
+      border-radius: 12px 12px 12px 2px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .wa-bg {
+      background-color: #e9e4dc;
+      background-image: radial-gradient(rgba(120, 100, 82, 0.10) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .toast-enter { animation: toastIn 0.22s ease-out; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 min-w-0 group" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <span class="w-8 h-8 rounded-full accent-rosewood flex items-center justify-center font-serif-editorial text-base font-bold shrink-0">F</span>
+        <div class="min-w-0 leading-tight">
+          <div id="brand-name-header" class="font-serif-editorial text-base sm:text-lg font-semibold tracking-wider uppercase truncate">Fqbeauty</div>
+          <div class="text-xs text-[var(--muted-foreground)] hidden sm:block">Maquiagem &amp; pedido no WhatsApp</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-open-orders" type="button" class="relative px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#a64d5e] transition flex items-center gap-1.5" title="Meus pedidos">
+          <svg class="w-4 h-4 shrink-0 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span class="hidden sm:inline">Pedidos</span>
+          <span id="orders-badge" class="hidden text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-rosewood-soft text-rosewood leading-none">0</span>
+        </button>
+
+        <button id="btn-open-settings" type="button" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[#a64d5e] transition" title="Configurar WhatsApp da loja" aria-label="Configurar WhatsApp da loja">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+        </button>
+
+        <button id="btn-open-cart" type="button" class="relative px-3 sm:px-3.5 py-2 rounded-lg text-xs font-semibold accent-rosewood transition flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Sacola</span>
+          <span id="cart-count-badge" class="tabular-nums bg-white/20 px-1.5 py-0.5 rounded-full leading-none">0</span>
+          <span id="cart-total-header" class="hidden md:inline tabular-nums border-l border-white/30 pl-2">R$ 0,00</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-24 sm:pb-14 space-y-7">
+
+    <!-- Editorial Hero -->
+    <section class="relative rounded-2xl overflow-hidden border border-[var(--border)] min-h-[260px] sm:min-h-[320px] flex items-center">
+      <img id="hero-img" src="./images/hero.jpg" alt="Coleção de maquiagem Fqbeauty sobre pedra travertino" class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="hero-scrim absolute inset-0"></div>
+      <div class="relative z-10 max-w-xl p-6 sm:p-10 space-y-4">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#e6c8a2] font-medium">Nova Coleção Essencial</p>
+        <h1 class="font-serif-editorial text-2xl sm:text-4xl font-semibold text-white leading-tight tracking-tight">
+          Sua maquiagem favorita, pedida direto no WhatsApp.
+        </h1>
+        <p class="text-sm text-white/85 leading-relaxed max-w-md">
+          Escolha seus tons, monte sua sacola e envie o pedido pronto para finalizar com atendimento humano e pagamento rápido via PIX ou cartão.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a href="#catalogo" class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold accent-rosewood transition shadow-sm">
+            Explorar catálogo
+          </a>
+          <button id="btn-hero-wa" type="button" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/></svg>
+            <span>Tirar dúvidas no WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Store Highlights Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-b border-[var(--border)] pb-5">
+      <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--card-border)]">
+        <span class="w-8 h-8 rounded-full bg-rosewood-soft text-rosewood flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </span>
+        <div>
+          <div class="font-semibold text-[var(--foreground)]">Frete grátis acima de <span id="trust-free-shipping" class="tabular-nums">R$ 150,00</span></div>
+          <div class="text-[var(--muted-foreground)]">Entrega rápida ou retirada na loja</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--card-border)]">
+        <span class="w-8 h-8 rounded-full bg-rosewood-soft text-rosewood flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </span>
+        <div>
+          <div class="font-semibold text-[var(--foreground)]">PIX, cartão ou dinheiro</div>
+          <div class="text-[var(--muted-foreground)]">Use o cupom <span class="font-mono font-semibold text-rosewood">BEMVINDA10</span> (-10%)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--card-border)]">
+        <span class="w-8 h-8 rounded-full bg-[#16a34a]/15 text-[#16a34a] flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/></svg>
+        </span>
+        <div>
+          <div class="font-semibold text-[var(--foreground)]">Consultoria de tons</div>
+          <div class="text-[var(--muted-foreground)] truncate">WhatsApp: <span id="trust-wa-display" class="font-mono">+55 (71) 98769-3883</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Filter Bar -->
+    <section id="catalogo" class="space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs" role="tablist" aria-label="Categorias de maquiagem"></div>
+
+        <div class="flex items-center gap-2 w-full lg:w-auto">
+          <div class="relative flex-1 lg:w-64 min-w-0">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" type="search" placeholder="Buscar batom, base, paleta..." class="w-full pl-9 pr-8 py-2 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] transition" />
+            <button id="search-clear" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="Limpar busca">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <select id="sort-select" aria-label="Ordenar produtos" class="px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] transition shrink-0">
+            <option value="featured">Destaques</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="name">Nome (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span id="results-count">8 produtos</span>
+        <span>Clique em um tom para escolher antes de adicionar</span>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+      <!-- Empty search state -->
+      <div id="empty-state" class="hidden text-center py-14 px-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] space-y-3">
+        <p class="font-serif-editorial text-lg font-medium">Nenhum produto encontrado</p>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Tente buscar por outro termo ou limpar os filtros selecionados.</p>
+        <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold accent-rosewood transition">Mostrar todos os produtos</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] pt-6 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>
+        <span id="brand-name-footer" class="font-serif-editorial text-sm font-semibold text-[var(--foreground)]">Fqbeauty</span>
+        <span class="mx-2">•</span>
+        <span>Pedidos finalizados diretamente via WhatsApp</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btn-footer-settings" type="button" class="hover:text-[var(--foreground)] underline underline-offset-4">Trocar número do WhatsApp</button>
+        <span>•</span>
+        <span>Demonstração interativa</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile Sticky Bag Bar -->
+  <div id="mobile-bag-bar" class="sm:hidden hidden fixed bottom-3 inset-x-3 z-30">
+    <button id="btn-mobile-bag" type="button" class="w-full px-4 py-3 rounded-xl accent-rosewood shadow-xl flex items-center justify-between text-sm font-semibold">
+      <span class="flex items-center gap-2">
+        <span id="mobile-bag-count" class="bg-white/20 px-2 py-0.5 rounded-full text-xs tabular-nums">0</span>
+        <span>Ver sacola</span>
+      </span>
+      <span id="mobile-bag-total" class="tabular-nums">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px]" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[var(--card)] border-l border-[var(--border)] shadow-2xl translate-x-full flex flex-col" aria-label="Sacola de compras">
+    <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+      <div>
+        <h2 class="font-serif-editorial text-lg font-semibold leading-tight">Sua Sacola</h2>
+        <p id="cart-subtitle" class="text-xs text-[var(--muted-foreground)]">0 itens selecionados</p>
+      </div>
+      <button id="btn-close-cart" type="button" class="p-2 rounded-lg hover:bg-[var(--background)] transition" aria-label="Fechar sacola">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Free shipping progress -->
+    <div id="shipping-bar-wrap" class="px-5 py-3 border-b border-[var(--border)] bg-[var(--background)]/60 space-y-1.5">
+      <div class="flex items-center justify-between text-xs">
+        <span id="shipping-bar-text" class="text-[var(--foreground)] font-medium">Faltam R$ 150,00 para frete grátis</span>
+        <span id="shipping-bar-pct" class="tabular-nums text-[var(--muted-foreground)]">0%</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+        <div id="shipping-bar-fill" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color:#a64d5e;"></div>
+      </div>
+    </div>
+
+    <!-- Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+    <!-- Cart Footer -->
+    <div id="cart-footer" class="border-t border-[var(--border)] px-5 py-4 space-y-3 bg-[var(--background)]/40">
+      <div class="space-y-1.5">
+        <form id="coupon-form" class="flex gap-2">
+          <input id="coupon-input" type="text" placeholder="Cupom (ex: BEMVINDA10)" class="flex-1 px-3 py-2 rounded-lg text-xs uppercase bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+          <button type="submit" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[#a64d5e] transition">Aplicar</button>
+        </form>
+        <div id="coupon-feedback" class="hidden text-xs flex items-center justify-between"></div>
+      </div>
+
+      <div class="space-y-1.5 text-xs sm:text-sm pt-1">
+        <div class="flex justify-between text-[var(--muted-foreground)]">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="tabular-nums text-[var(--foreground)]">R$ 0,00</span>
+        </div>
+        <div id="cart-discount-row" class="hidden flex justify-between text-[#16a34a]">
+          <span>Desconto</span>
+          <span id="cart-discount" class="tabular-nums">-R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-[var(--muted-foreground)]">
+          <span>Frete estimado</span>
+          <span id="cart-shipping" class="tabular-nums text-[var(--foreground)]">R$ 14,90</span>
+        </div>
+        <div class="flex justify-between font-semibold text-base pt-2 border-t border-[var(--border)]">
+          <span>Total</span>
+          <span id="cart-total" class="tabular-nums">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button id="btn-go-checkout" type="button" class="w-full py-3 rounded-xl text-sm font-semibold btn-whatsapp transition flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/></svg>
+        <span>Finalizar pedido no WhatsApp</span>
+      </button>
+      <button id="btn-clear-cart" type="button" class="w-full py-1.5 text-xs text-[var(--muted-foreground)] hover:text-[#dc2626] transition">Limpar sacola</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-pop relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl grid grid-cols-1 md:grid-cols-2">
+      <button id="btn-close-pm" type="button" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/70 flex items-center justify-center transition" aria-label="Fechar detalhes">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="aspect-square bg-[var(--background)] overflow-hidden">
+        <img id="pm-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-5 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs">
+            <span id="pm-category" class="uppercase tracking-wider text-rosewood font-semibold"></span>
+            <span id="pm-badge" class="hidden px-2 py-0.5 rounded-full bg-rosewood-soft text-rosewood font-medium"></span>
+          </div>
+          <h2 id="pm-title" class="font-serif-editorial text-2xl font-semibold leading-tight"></h2>
+          <div class="flex items-baseline gap-2.5">
+            <span id="pm-price" class="text-xl font-bold tabular-nums"></span>
+            <span id="pm-old-price" class="hidden text-sm line-through text-[var(--muted-foreground)] tabular-nums"></span>
+          </div>
+          <p id="pm-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+          <ul id="pm-highlights" class="space-y-1 text-xs text-[var(--foreground)] pt-1"></ul>
+
+          <div class="pt-2 space-y-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Tom / Opção: <span id="pm-shade-label" class="font-semibold text-[var(--foreground)]"></span></div>
+            <div id="pm-swatches" class="flex flex-wrap gap-2.5 items-center"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-3 border-t border-[var(--border)]">
+          <div class="flex items-center border border-[var(--border)] rounded-lg bg-[var(--background)]">
+            <button id="pm-qty-minus" type="button" class="px-3 py-2 text-sm font-semibold hover:text-rosewood" aria-label="Diminuir quantidade">−</button>
+            <span id="pm-qty-val" class="w-8 text-center text-sm font-semibold tabular-nums">1</span>
+            <button id="pm-qty-plus" type="button" class="px-3 py-2 text-sm font-semibold hover:text-rosewood" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <button id="pm-add-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold accent-rosewood transition shadow-sm">
+            Adicionar à sacola
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout & WhatsApp Preview Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-black/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <div class="modal-pop relative w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="co-title" class="font-serif-editorial text-xl font-semibold leading-tight">Finalizar pedido</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Preencha seus dados para gerar a mensagem pronta no WhatsApp</p>
+        </div>
+        <button id="btn-close-co" type="button" class="p-2 rounded-lg hover:bg-[var(--background)] transition" aria-label="Fechar checkout">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Form & Preview View -->
+      <div id="co-body-form" class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="checkout-form" class="lg:col-span-7 space-y-5" novalidate>
+          <!-- Customer Info -->
+          <div class="space-y-3">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-rosewood">1. Seus dados</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="co-name" class="block text-xs font-medium mb-1">Nome completo *</label>
+                <input id="co-name" type="text" required placeholder="Ex: Marina Oliveira" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+              </div>
+              <div>
+                <label for="co-phone" class="block text-xs font-medium mb-1">Seu WhatsApp *</label>
+                <input id="co-phone" type="tel" required placeholder="(71) 99999-9999" maxlength="15" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] tabular-nums" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery / Pickup -->
+          <div class="space-y-3">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-rosewood">2. Recebimento</h3>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <button type="button" data-delivery="entrega" class="delivery-tab py-2 px-3 rounded-lg text-xs font-semibold transition accent-rosewood">Entrega em endereço</button>
+              <button type="button" data-delivery="retirada" class="delivery-tab py-2 px-3 rounded-lg text-xs font-semibold transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Retirar na loja (grátis)</button>
+            </div>
+
+            <div id="co-address-fields" class="grid grid-cols-1 sm:grid-cols-6 gap-3 pt-1">
+              <div class="sm:col-span-4">
+                <label for="co-street" class="block text-xs font-medium mb-1">Rua / Avenida *</label>
+                <input id="co-street" type="text" placeholder="Ex: Rua das Flores" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="co-number" class="block text-xs font-medium mb-1">Número *</label>
+                <input id="co-number" type="text" placeholder="123" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="co-district" class="block text-xs font-medium mb-1">Bairro *</label>
+                <input id="co-district" type="text" placeholder="Ex: Pinheiros" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="co-comp" class="block text-xs font-medium mb-1">Complemento</label>
+                <input id="co-comp" type="text" placeholder="Apto, bloco, ref." class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="co-city" class="block text-xs font-medium mb-1">Cidade / UF</label>
+                <input id="co-city" type="text" placeholder="Ex: São Paulo - SP" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="co-cep" class="block text-xs font-medium mb-1">CEP</label>
+                <input id="co-cep" type="text" maxlength="9" placeholder="00000-000" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] tabular-nums" />
+              </div>
+            </div>
+
+            <div id="co-pickup-note" class="hidden p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              Você combina o horário de retirada diretamente com nossa equipe no WhatsApp assim que enviar o pedido.
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="space-y-3">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-rosewood">3. Forma de pagamento</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-pay="PIX" class="pay-tab py-2.5 px-2 rounded-xl text-xs font-semibold border border-[#a64d5e] bg-rosewood-soft text-rosewood transition">PIX</button>
+              <button type="button" data-pay="Cartão" class="pay-tab py-2.5 px-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Cartão</button>
+              <button type="button" data-pay="Dinheiro" class="pay-tab py-2.5 px-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Dinheiro</button>
+            </div>
+            <div id="co-change-wrap" class="hidden">
+              <label for="co-change" class="block text-xs font-medium mb-1">Precisa de troco para quanto? (opcional)</label>
+              <input id="co-change" type="text" placeholder="Ex: R$ 200,00 ou não preciso" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label for="co-notes" class="block text-xs font-medium mb-1">Observações (opcional)</label>
+            <textarea id="co-notes" rows="2" placeholder="Ex: embrulho para presente, horário de entrega, dúvida sobre cor..." class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] resize-none"></textarea>
+          </div>
+
+          <div id="co-error" class="hidden p-3 rounded-xl border border-[#dc2626]/40 bg-[#dc2626]/10 text-[#dc2626] text-xs font-medium"></div>
+        </form>
+
+        <!-- Right Column: Live WhatsApp Preview -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-rosewood">Prévia no WhatsApp</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Destino: <span id="co-dest-phone" class="font-mono">+5571987693883</span></span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-[var(--border)] flex flex-col flex-1 min-h-[260px]">
+            <div class="bg-[#075e54] text-white px-4 py-2.5 flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center font-serif-editorial text-xs font-bold">F</div>
+              <div class="min-w-0 leading-tight">
+                <div id="wa-preview-store" class="text-xs font-semibold truncate">Fqbeauty</div>
+                <div class="text-xs text-white/75">online</div>
+              </div>
+            </div>
+            <div class="wa-bg p-3.5 flex-1 overflow-y-auto max-h-[340px]">
+              <pre id="wa-message-preview" class="wa-bubble p-3 text-xs font-sans whitespace-pre-wrap break-words leading-relaxed m-0"></pre>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <button id="btn-submit-whatsapp" type="button" class="w-full py-3 rounded-xl text-sm font-semibold btn-whatsapp transition flex items-center justify-center gap-2 shadow-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/></svg>
+              <span>Confirmar e abrir WhatsApp</span>
+            </button>
+            <button id="btn-copy-preview" type="button" class="w-full py-2 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[#a64d5e] transition">
+              Copiar mensagem do pedido
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success / Redirect View -->
+      <div id="co-body-success" class="hidden flex-1 overflow-y-auto p-6 sm:p-10 text-center max-w-lg mx-auto space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-full bg-[#16a34a]/15 text-[#16a34a] flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs uppercase tracking-widest text-rosewood font-semibold">Pedido registrado</p>
+          <h3 class="font-serif-editorial text-2xl font-semibold">Pedido <span id="success-order-id" class="tabular-nums">#FQ-0000</span> pronto!</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Abrimos o redirecionamento para o WhatsApp da loja com todos os itens, tons e dados de entrega. Se a janela não abriu automaticamente, toque no botão abaixo.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-left text-xs space-y-1">
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Total do pedido</span><span id="success-order-total" class="font-semibold tabular-nums"></span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Pagamento</span><span id="success-order-pay" class="font-medium"></span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">WhatsApp da loja</span><span id="success-order-phone" class="font-mono"></span></div>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <a id="success-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl text-sm font-semibold btn-whatsapp transition flex items-center justify-center gap-2 shadow-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/></svg>
+            <span>Abrir conversa no WhatsApp</span>
+          </a>
+          <button id="btn-copy-success" type="button" class="w-full py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#a64d5e] transition">Copiar mensagem completa</button>
+          <button id="btn-done-shopping" type="button" class="w-full py-2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Voltar para a loja</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders History Modal -->
+  <div id="orders-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="orders-title">
+    <div class="modal-pop w-full max-w-xl max-h-[88vh] flex flex-col rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 id="orders-title" class="font-serif-editorial text-lg font-semibold">Meus Pedidos</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Histórico salvo neste navegador</p>
+        </div>
+        <button id="btn-close-orders" type="button" class="p-2 rounded-lg hover:bg-[var(--background)] transition" aria-label="Fechar pedidos">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="orders-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Store WhatsApp Settings Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <form id="settings-form" class="modal-pop w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 id="settings-title" class="font-serif-editorial text-lg font-semibold">Configurar Loja</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Personalize o WhatsApp de destino e frete</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="p-2 rounded-lg hover:bg-[var(--background)] transition" aria-label="Fechar configurações">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label for="cfg-name" class="block text-xs font-medium mb-1">Nome da loja</label>
+          <input id="cfg-name" type="text" required class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e]" />
+        </div>
+        <div>
+          <label for="cfg-phone" class="block text-xs font-medium mb-1">WhatsApp da loja (somente números, com DDI + DDD)</label>
+          <input id="cfg-phone" type="tel" required placeholder="5571987693883" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] font-mono" />
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Exemplo Brasil: <span class="font-mono">55</span> + DDD + número.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cfg-shipping" class="block text-xs font-medium mb-1">Taxa de entrega (R$)</label>
+            <input id="cfg-shipping" type="number" min="0" step="0.50" required class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] tabular-nums" />
+          </div>
+          <div>
+            <label for="cfg-free" class="block text-xs font-medium mb-1">Frete grátis a partir (R$)</label>
+            <input id="cfg-free" type="number" min="0" step="5" required class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[#a64d5e] tabular-nums" />
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-4 border-t border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--background)]/40">
+        <button id="btn-reset-settings" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline underline-offset-4">Restaurar padrão</button>
+        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold accent-rosewood transition">Salvar alterações</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <script>
+    (() => {
+      // ===== DEFAULT CONFIG & CATALOG =====
+      const DEFAULT_CONFIG = {
+        storeName: "Fqbeauty",
+        storePhone: "5571987693883",
+        shippingFee: 14.90,
+        freeShippingMin: 150.00
+      };
+
+      const COUPONS = {
+        BEMVINDA10: { type: "percent", value: 10, label: "10% de desconto" },
+        FQ15: { type: "fixed", value: 15, label: "R$ 15,00 off" },
+        FRETEGRATIS: { type: "shipping", value: 0, label: "Frete grátis" }
+      };
+
+      const CATEGORIES = ["Todos", "Lábios", "Rosto", "Olhos", "Kits", "Pincéis"];
+
+      const PRODUCTS = [
+        {
+          id: "batom-veludo",
+          name: "Batom Matte Veludo",
+          category: "Lábios",
+          price: 49.90,
+          oldPrice: null,
+          badge: "Mais vendido",
+          short: "Acabamento aveludado • Alta fixação • 3,5g",
+          img: "./images/lipstick.jpg",
+          description: "Fórmula cremosa de deslizamento suave com efeito soft matte que não resseca os lábios. Enriquecido com manteiga de karité e vitamina E para conforto prolongado.",
+          highlights: ["Duração de até 10 horas", "Enriquecido com manteiga de karité", "Vegano e cruelty-free"],
+          shades: [
+            { name: "Nude Rosado", color: "#c28680" },
+            { name: "Terracota", color: "#b15d4e" },
+            { name: "Vermelho Cereja", color: "#9c2f3f" },
+            { name: "Vinho Ameixa", color: "#6d293d" }
+          ]
+        },
+        {
+          id: "gloss-espelho",
+          name: "Gloss Labial Efeito Espelho",
+          category: "Lábios",
+          price: 39.90,
+          oldPrice: null,
+          badge: "Novo",
+          short: "Brilho vinílico • Sem sensação pegajosa • 4ml",
+          img: "./images/gloss.jpg",
+          description: "Brilho cristalino com partículas ultrafinas de luminosidade que deixam os lábios visualmente mais cheios e hidratados ao longo do dia.",
+          highlights: ["Com ácido hialurônico", "Aplicador anatômico macio", "Textura leve não pegajosa"],
+          shades: [
+            { name: "Cristal Rose", color: "#d89aa0" },
+            { name: "Mel Dourado", color: "#d6a47e" },
+            { name: "Framboesa Glow", color: "#bc576e" }
+          ]
+        },
+        {
+          id: "base-luminosa",
+          name: "Base Luminosa FPS 30",
+          category: "Rosto",
+          price: 89.90,
+          oldPrice: null,
+          badge: "Mais vendido",
+          short: "Cobertura média construível • Natural • 30ml",
+          img: "./images/foundation.jpg",
+          description: "Acabamento segunda pele radiante que uniformiza o tom sem marcar linhas finas. Proteção solar diária FPS 30 e hidratação equilibrada.",
+          highlights: ["Resistente à umidade e suor", "FPS 30 UVA/UVB", "Livre de parabenos"],
+          shades: [
+            { name: "Clara 01", color: "#ebd0ba" },
+            { name: "Bege 02", color: "#dfc0a3" },
+            { name: "Média 03", color: "#caa07c" },
+            { name: "Dourada 04", color: "#a57551" },
+            { name: "Retinta 05", color: "#6f4932" }
+          ]
+        },
+        {
+          id: "blush-liquido",
+          name: "Blush Líquido Radiante",
+          category: "Rosto",
+          price: 54.90,
+          oldPrice: null,
+          badge: "Novo",
+          short: "Alta fixação • Fácil de esfumar • 6ml",
+          img: "./images/blush.jpg",
+          description: "Duas gotinhas entregam um rubor natural com viço saudável. Pode ser aplicado com esponja, pincel ou pontas dos dedos antes ou depois do pó.",
+          highlights: ["Super concentrado e duradouro", "Efeito natural segunda pele", "Funciona também nos lábios"],
+          shades: [
+            { name: "Pêssego Suave", color: "#df9380" },
+            { name: "Rosa Queimado", color: "#c97c79" },
+            { name: "Coral Solar", color: "#df6e5d" },
+            { name: "Ameixa Rosada", color: "#9c4d63" }
+          ]
+        },
+        {
+          id: "paleta-terracota",
+          name: "Paleta de Sombras Terracota",
+          category: "Olhos",
+          price: 119.90,
+          oldPrice: 139.90,
+          badge: "-14%",
+          short: "9 tons matte e cintilantes • Com espelho",
+          img: "./images/eyeshadow.jpg",
+          description: "Combinação versátil de 9 sombras ultra pigmentadas em acabamentos aveludados matte e shimmer champanhe para looks do dia à noite.",
+          highlights: ["Esfuma com zero esforço", "Mínimo fallout", "Estojo compacto com espelho"],
+          shades: [
+            { name: "Quente Solar", color: "#b66d50" },
+            { name: "Neutro Clássico", color: "#9c7e6c" }
+          ]
+        },
+        {
+          id: "mascara-volume",
+          name: "Máscara Volume Intenso",
+          category: "Olhos",
+          price: 44.90,
+          oldPrice: null,
+          badge: null,
+          short: "Alongamento e curvatura • Longa duração • 8g",
+          img: "./images/mascara.jpg",
+          description: "Escova de precisão que alcança da raiz às pontas para cílios volumosos, definidos e curvados sem formar grumos.",
+          highlights: ["Remoção fácil com água morna", "Não borra ao longo do dia", "Oftalmologicamente testada"],
+          shades: [
+            { name: "Preto Intenso", color: "#1c1c1e" },
+            { name: "Marrom Café", color: "#4f3427" }
+          ]
+        },
+        {
+          id: "kit-glow",
+          name: "Kit Essencial Glow Diário",
+          category: "Kits",
+          price: 149.90,
+          oldPrice: 179.90,
+          badge: "Economize R$ 30",
+          short: "Base + Blush + Batom + Gloss • Pronto para presente",
+          img: "./images/kit.jpg",
+          description: "Nossos 4 campeões de venda reunidos em um kit completo para uma maquiagem leve, luminosa e sofisticada em minutos.",
+          highlights: ["Economia real de R$ 30,00", "Acompanha embalagem para presente", "Ideal para rotina diária"],
+          shades: [
+            { name: "Kit Clara / Bege", color: "#dfc0a3" },
+            { name: "Kit Média / Dourada", color: "#b68560" },
+            { name: "Kit Retinta", color: "#6f4932" }
+          ]
+        },
+        {
+          id: "pincel-kabuki",
+          name: "Pincel Kabuki Champagne Soft",
+          category: "Pincéis",
+          price: 59.90,
+          oldPrice: 72.00,
+          badge: "-17%",
+          short: "Cerdas sintéticas ultramacias • Pó e blush",
+          img: "./images/brush.jpg",
+          description: "Pincel multifuncional de alta densidade com cerdas veganas sedosas e cabo anatômico em acabamento champanhe. Acabamento polido e sem marcas.",
+          highlights: ["Cerdas sintéticas cruelty-free", "Ferrola em alumínio escovado", "Fácil higienização e secagem"],
+          shades: [
+            { name: "Champagne / Ivory", color: "#c5a988" }
+          ]
+        }
+      ];
+
+      // ===== STORAGE & STATE =====
+      const STORAGE_KEYS = {
+        config: "fqbeauty_config_v2",
+        cart: "fqbeauty_cart_v1",
+        orders: "fqbeauty_orders_v1",
+        coupon: "fqbeauty_coupon_v1"
+      };
+
+      const loadJSON = (k, fallback) => {
+        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+        catch { return fallback; }
+      };
+      const saveJSON = (k, v) => {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+      };
+
+      let config = { ...DEFAULT_CONFIG, ...loadJSON(STORAGE_KEYS.config, {}) };
+      let cart = loadJSON(STORAGE_KEYS.cart, []); // [{ productId, shadeName, shadeColor, qty }]
+      let orders = loadJSON(STORAGE_KEYS.orders, []);
+      let activeCoupon = loadJSON(STORAGE_KEYS.coupon, null);
+
+      let activeCategory = "Todos";
+      let searchTerm = "";
+      let sortBy = "featured";
+      const selectedShades = {}; // { productId: shadeIndex }
+      PRODUCTS.forEach(p => { selectedShades[p.id] = 0; });
+
+      // Checkout transient state
+      let deliveryMode = "entrega";
+      let paymentMethod = "PIX";
+      let lastGeneratedOrder = null;
+      let pmProductId = null;
+      let pmQty = 1;
+
+      // ===== HELPERS =====
+      const fmtBRL = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      const getProduct = (id) => PRODUCTS.find(p => p.id === id);
+      const escapeHTML = (s) => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function formatPhonePretty(raw) {
+        const d = String(raw || "").replace(/\D/g, "");
+        if (d.length === 13) return `+${d.slice(0,2)} (${d.slice(2,4)}) ${d.slice(4,9)}-${d.slice(9)}`;
+        if (d.length === 12) return `+${d.slice(0,2)} (${d.slice(2,4)}) ${d.slice(4,8)}-${d.slice(8)}`;
+        if (d.length === 11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+        return `+${d}`;
+      }
+
+      function maskBRPhone(val) {
+        const d = val.replace(/\D/g, "").slice(0, 11);
+        if (d.length <= 2) return d.length ? `(${d}` : "";
+        if (d.length <= 6) return `(${d.slice(0,2)}) ${d.slice(2)}`;
+        if (d.length <= 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+        return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+      }
+
+      function maskCEP(val) {
+        const d = val.replace(/\D/g, "").slice(0, 8);
+        return d.length > 5 ? `${d.slice(0,5)}-${d.slice(5)}` : d;
+      }
+
+      function calcTotals(mode = deliveryMode) {
+        const subtotal = cart.reduce((acc, item) => {
+          const p = getProduct(item.productId);
+          return acc + (p ? p.price * item.qty : 0);
+        }, 0);
+        const itemCount = cart.reduce((acc, item) => acc + item.qty, 0);
+
+        let discount = 0;
+        let couponFreeShip = false;
+        if (activeCoupon && COUPONS[activeCoupon] && subtotal > 0) {
+          const c = COUPONS[activeCoupon];
+          if (c.type === "percent") discount = subtotal * (c.value / 100);
+          else if (c.type === "fixed") discount = Math.min(subtotal, c.value);
+          else if (c.type === "shipping") couponFreeShip = true;
+        }
+
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const freeShipUnlocked = couponFreeShip || subtotal >= config.freeShippingMin;
+        const shipping = (subtotal === 0 || mode === "retirada" || freeShipUnlocked) ? 0 : Number(config.shippingFee);
+        const total = afterDiscount + shipping;
+
+        return { subtotal, itemCount, discount, shipping, freeShipUnlocked, couponFreeShip, total };
+      }
+
+      function showToast(msg, tone = "default") {
+        const wrap = document.getElementById("toast-wrap");
+        const el = document.createElement("div");
+        const bg = tone === "success" ? "bg-[#15803d] text-white" : tone === "error" ? "bg-[#b91c1c] text-white" : "bg-[#1f1a19] text-white border border-white/15";
+        el.className = `toast-enter px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg ${bg} pointer-events-auto text-center`;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.2s ease";
+          setTimeout(() => el.remove(), 220);
+        }, 2300);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Mensagem copiada!", "success");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("Mensagem copiada!", "success");
+        }
+      }
+
+      function buildWhatsAppURL(message, phone = config.storePhone) {
+        const clean = String(phone).replace(/\D/g, "") || DEFAULT_CONFIG.storePhone;
+        return `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
+      }
+
+      function applyBranding() {
+        document.getElementById("brand-name-header").textContent = config.storeName;
+        document.getElementById("brand-name-footer").textContent = config.storeName;
+        document.getElementById("wa-preview-store").textContent = config.storeName;
+        document.getElementById("trust-free-shipping").textContent = fmtBRL(Number(config.freeShippingMin));
+        document.getElementById("trust-wa-display").textContent = formatPhonePretty(config.storePhone);
+        document.getElementById("co-dest-phone").textContent = `+${String(config.storePhone).replace(/\D/g, "")}`;
+        document.title = `${config.storeName} — Loja de Maquiagem Online`;
+      }
+
+      // ===== RENDER CATEGORIES & PRODUCTS =====
+      function renderCategories() {
+        const wrap = document.getElementById("category-tabs");
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const active = cat === activeCategory;
+          return `<button type="button" data-cat="${cat}" role="tab" aria-selected="${active}" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition border ${
+            active
+              ? "accent-rosewood border-transparent shadow-sm"
+              : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[#a64d5e]"
+          }">${cat}</button>`;
+        }).join("");
+
+        wrap.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.cat;
+            renderCategories();
+            renderProducts();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        let list = PRODUCTS.filter(p => {
+          const matchCat = activeCategory === "Todos" || p.category === activeCategory;
+          const q = searchTerm.trim().toLowerCase();
+          const matchQ = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.short.toLowerCase().includes(q) ||
+            p.shades.some(s => s.name.toLowerCase().includes(q));
+          return matchCat && matchQ;
+        });
+        if (sortBy === "price-asc") list = [...list].sort((a,b) => a.price - b.price);
+        else if (sortBy === "price-desc") list = [...list].sort((a,b) => b.price - a.price);
+        else if (sortBy === "name") list = [...list].sort((a,b) => a.name.localeCompare(b.name, "pt-BR"));
+        return list;
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("product-grid");
+        const empty = document.getElementById("empty-state");
+        const list = getFilteredProducts();
+        document.getElementById("results-count").textContent = `${list.length} ${list.length === 1 ? "produto" : "produtos"}`;
+
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+
+        grid.innerHTML = list.map(p => {
+          const shadeIdx = selectedShades[p.id] || 0;
+          const shade = p.shades[shadeIdx] || p.shades[0];
+          const inCartQty = cart.filter(i => i.productId === p.id).reduce((a, b) => a + b.qty, 0);
+
+          return `
+            <article class="card-hover rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)] flex flex-col">
+              <div class="relative aspect-square overflow-hidden bg-[var(--background)] cursor-pointer" data-open-pm="${p.id}">
+                <img src="${p.img}" alt="${escapeHTML(p.name)}" class="product-img w-full h-full object-cover" loading="lazy" />
+                ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#1c1615]/85 text-white backdrop-blur-sm">${escapeHTML(p.badge)}</span>` : ""}
+                ${inCartQty > 0 ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-semibold accent-rosewood tabular-nums shadow">${inCartQty} na sacola</span>` : ""}
+              </div>
+
+              <div class="p-4 flex flex-col flex-1 gap-3">
+                <div class="space-y-1 cursor-pointer" data-open-pm="${p.id}">
+                  <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-medium">${escapeHTML(p.category)}</div>
+                  <h3 class="font-serif-editorial text-base font-semibold leading-snug hover:text-rosewood transition">${escapeHTML(p.name)}</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] line-clamp-1">${escapeHTML(p.short)}</p>
+                </div>
+
+                <!-- Shade selector -->
+                <div class="space-y-1.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">Tom: <span class="text-[var(--foreground)] font-medium">${escapeHTML(shade.name)}</span></div>
+                  <div class="flex flex-wrap gap-2 items-center">
+                    ${p.shades.map((s, idx) => `
+                      <button type="button" data-swatch-prod="${p.id}" data-swatch-idx="${idx}" title="${escapeHTML(s.name)}" aria-label="Selecionar tom ${escapeHTML(s.name)}"
+                        class="swatch-btn w-5 h-5 rounded-full border border-black/20 ${idx === shadeIdx ? "swatch-active" : ""}"
+                        style="background-color:${s.color}"></button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="mt-auto pt-2 flex items-center justify-between gap-2 border-t border-[var(--card-border)]">
+                  <div class="flex flex-col leading-tight">
+                    ${p.oldPrice ? `<span class="text-xs line-through text-[var(--muted-foreground)] tabular-nums">${fmtBRL(p.oldPrice)}</span>` : ""}
+                    <span class="text-base font-bold tabular-nums">${fmtBRL(p.price)}</span>
+                  </div>
+                  <button type="button" data-add-prod="${p.id}" class="px-3.5 py-2 rounded-lg text-xs font-semibold accent-rosewood transition flex items-center gap-1.5 shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>Adicionar</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-swatch-prod]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectedShades[btn.dataset.swatchProd] = Number(btn.dataset.swatchIdx);
+            renderProducts();
+          });
+        });
+
+        grid.querySelectorAll("[data-add-prod]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const p = getProduct(btn.dataset.addProd);
+            const shade = p.shades[selectedShades[p.id] || 0];
+            addToCart(p.id, shade.name, shade.color, 1);
+          });
+        });
+
+        grid.querySelectorAll("[data-open-pm]").forEach(el => {
+          el.addEventListener("click", () => openProductModal(el.dataset.openPm));
+        });
+      }
+
+      // ===== CART OPERATIONS =====
+      function persistCart() {
+        saveJSON(STORAGE_KEYS.cart, cart);
+        renderCartUI();
+        renderProducts();
+      }
+
+      function addToCart(productId, shadeName, shadeColor, qty = 1) {
+        const p = getProduct(productId);
+        if (!p) return;
+        const existing = cart.find(i => i.productId === productId && i.shadeName === shadeName);
+        if (existing) existing.qty += qty;
+        else cart.push({ productId, shadeName, shadeColor, qty });
+        persistCart();
+        showToast(`${p.name} (${shadeName}) adicionado!`);
+      }
+
+      function updateCartQty(idx, delta) {
+        if (!cart[idx]) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        persistCart();
+      }
+
+      function removeCartItem(idx) {
+        cart.splice(idx, 1);
+        persistCart();
+      }
+
+      function renderCartUI() {
+        const { subtotal, itemCount, discount, shipping, freeShipUnlocked, total } = calcTotals("entrega");
+        document.getElementById("cart-count-badge").textContent = itemCount;
+        document.getElementById("cart-total-header").textContent = fmtBRL(total);
+        document.getElementById("cart-subtitle").textContent = `${itemCount} ${itemCount === 1 ? "item selecionado" : "itens selecionados"}`;
+
+        // Mobile sticky bag bar
+        const mobileBar = document.getElementById("mobile-bag-bar");
+        if (itemCount > 0) {
+          mobileBar.classList.remove("hidden");
+          document.getElementById("mobile-bag-count").textContent = itemCount;
+          document.getElementById("mobile-bag-total").textContent = fmtBRL(total);
+        } else {
+          mobileBar.classList.add("hidden");
+        }
+
+        // Free shipping progress bar
+        const target = Math.max(1, Number(config.freeShippingMin));
+        const pct = Math.min(100, Math.round((subtotal / target) * 100));
+        const rem = Math.max(0, target - subtotal);
+        const barFill = document.getElementById("shipping-bar-fill");
+        const barText = document.getElementById("shipping-bar-text");
+        if (freeShipUnlocked && subtotal > 0) {
+          barText.textContent = "Parabéns! Você ganhou frete grátis";
+          barFill.style.backgroundColor = "#16a34a";
+          barFill.style.width = "100%";
+          document.getElementById("shipping-bar-pct").textContent = "100%";
+        } else {
+          barText.textContent = `Faltam ${fmtBRL(rem)} para frete grátis`;
+          barFill.style.backgroundColor = "#a64d5e";
+          barFill.style.width = `${pct}%`;
+          document.getElementById("shipping-bar-pct").textContent = `${pct}%`;
+        }
+
+        // Items list
+        const wrap = document.getElementById("cart-items");
+        const checkoutBtn = document.getElementById("btn-go-checkout");
+        const clearBtn = document.getElementById("btn-clear-cart");
+        if (!cart.length) {
+          wrap.innerHTML = `
+            <div class="text-center py-12 space-y-3">
+              <div class="w-12 h-12 rounded-full bg-[var(--background)] border border-[var(--border)] mx-auto flex items-center justify-center text-[var(--muted-foreground)]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <p class="font-serif-editorial text-base font-medium">Sua sacola está vazia</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Adicione seus produtos favoritos para fazer o pedido pelo WhatsApp.</p>
+            </div>
+          `;
+          checkoutBtn.disabled = true;
+          clearBtn.classList.add("hidden");
+        } else {
+          checkoutBtn.disabled = false;
+          clearBtn.classList.remove("hidden");
+          wrap.innerHTML = cart.map((item, idx) => {
+            const p = getProduct(item.productId);
+            if (!p) return "";
+            return `
+              <div class="flex gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                <img src="${p.img}" alt="${escapeHTML(p.name)}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-semibold truncate">${escapeHTML(p.name)}</div>
+                      <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+                        <span class="w-2.5 h-2.5 rounded-full inline-block border border-black/20 shrink-0" style="background-color:${item.shadeColor}"></span>
+                        <span class="truncate">${escapeHTML(item.shadeName)}</span>
+                      </div>
+                    </div>
+                    <button type="button" data-rm-idx="${idx}" class="text-[var(--muted-foreground)] hover:text-[#dc2626] p-0.5" aria-label="Remover item">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                    </button>
+                  </div>
+                  <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center border border-[var(--border)] rounded-lg bg-[var(--card)]">
+                      <button type="button" data-dec-idx="${idx}" class="px-2 py-0.5 text-xs font-bold hover:text-rosewood" aria-label="Diminuir">−</button>
+                      <span class="w-6 text-center text-xs font-semibold tabular-nums">${item.qty}</span>
+                      <button type="button" data-inc-idx="${idx}" class="px-2 py-0.5 text-xs font-bold hover:text-rosewood" aria-label="Aumentar">+</button>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold tabular-nums">${fmtBRL(p.price * item.qty)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          wrap.querySelectorAll("[data-inc-idx]").forEach(b => b.addEventListener("click", () => updateCartQty(Number(b.dataset.incIdx), 1)));
+          wrap.querySelectorAll("[data-dec-idx]").forEach(b => b.addEventListener("click", () => updateCartQty(Number(b.dataset.decIdx), -1)));
+          wrap.querySelectorAll("[data-rm-idx]").forEach(b => b.addEventListener("click", () => removeCartItem(Number(b.dataset.rmIdx))));
+        }
+
+        // Coupon feedback
+        const fb = document.getElementById("coupon-feedback");
+        if (activeCoupon && COUPONS[activeCoupon]) {
+          fb.classList.remove("hidden");
+          fb.innerHTML = `<span class="text-[#16a34a] font-medium">Cupom <strong>${activeCoupon}</strong> aplicado (${COUPONS[activeCoupon].label})</span><button type="button" id="btn-rm-coupon" class="text-[var(--muted-foreground)] hover:text-[#dc2626] underline">remover</button>`;
+          document.getElementById("btn-rm-coupon").addEventListener("click", () => {
+            activeCoupon = null;
+            saveJSON(STORAGE_KEYS.coupon, null);
+            renderCartUI();
+          });
+        } else {
+          fb.classList.add("hidden");
+        }
+
+        // Totals
+        document.getElementById("cart-subtotal").textContent = fmtBRL(subtotal);
+        const discRow = document.getElementById("cart-discount-row");
+        if (discount > 0) {
+          discRow.classList.remove("hidden");
+          document.getElementById("cart-discount").textContent = `-${fmtBRL(discount)}`;
+        } else {
+          discRow.classList.add("hidden");
+        }
+        document.getElementById("cart-shipping").textContent = subtotal === 0 ? fmtBRL(0) : (shipping === 0 ? "Grátis" : fmtBRL(shipping));
+        document.getElementById("cart-total").textContent = fmtBRL(total);
+
+        updateOrdersBadge();
+      }
+
+      // ===== DRAWER & MODALS =====
+      function openCart() {
+        document.getElementById("cart-backdrop").classList.remove("hidden");
+        document.getElementById("cart-drawer").classList.remove("translate-x-full");
+      }
+      function closeCart() {
+        document.getElementById("cart-backdrop").classList.add("hidden");
+        document.getElementById("cart-drawer").classList.add("translate-x-full");
+      }
+
+      function openProductModal(id) {
+        const p = getProduct(id);
+        if (!p) return;
+        pmProductId = id;
+        pmQty = 1;
+        document.getElementById("pm-img").src = p.img;
+        document.getElementById("pm-img").alt = p.name;
+        document.getElementById("pm-category").textContent = p.category;
+        const badge = document.getElementById("pm-badge");
+        if (p.badge) { badge.textContent = p.badge; badge.classList.remove("hidden"); } else badge.classList.add("hidden");
+        document.getElementById("pm-title").textContent = p.name;
+        document.getElementById("pm-price").textContent = fmtBRL(p.price);
+        const old = document.getElementById("pm-old-price");
+        if (p.oldPrice) { old.textContent = fmtBRL(p.oldPrice); old.classList.remove("hidden"); } else old.classList.add("hidden");
+        document.getElementById("pm-desc").textContent = p.description;
+        document.getElementById("pm-highlights").innerHTML = p.highlights.map(h => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full accent-rosewood"></span><span>${escapeHTML(h)}</span></li>`).join("");
+        document.getElementById("pm-qty-val").textContent = "1";
+        renderPMSwatches();
+        document.getElementById("product-modal").classList.remove("hidden");
+      }
+
+      function renderPMSwatches() {
+        const p = getProduct(pmProductId);
+        if (!p) return;
+        const idxActive = selectedShades[p.id] || 0;
+        document.getElementById("pm-shade-label").textContent = p.shades[idxActive].name;
+        document.getElementById("pm-swatches").innerHTML = p.shades.map((s, idx) => `
+          <button type="button" data-pm-swatch="${idx}" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs border transition ${
+            idx === idxActive ? "border-[#a64d5e] bg-rosewood-soft font-semibold" : "border-[var(--border)] bg-[var(--background)] hover:border-[#a64d5e]"
+          }">
+            <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background-color:${s.color}"></span>
+            <span>${escapeHTML(s.name)}</span>
+          </button>
+        `).join("");
+        document.querySelectorAll("[data-pm-swatch]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedShades[p.id] = Number(btn.dataset.pmSwatch);
+            renderPMSwatches();
+            renderProducts();
+          });
+        });
+      }
+
+      function closeProductModal() {
+        document.getElementById("product-modal").classList.add("hidden");
+      }
+
+      // ===== CHECKOUT & WHATSAPP MESSAGE =====
+      function buildOrderCode() {
+        return `FQ-${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+
+      let previewCode = buildOrderCode();
+
+      function buildOrderMessage(code = previewCode) {
+        const { subtotal, discount, shipping, total } = calcTotals(deliveryMode);
+        const name = document.getElementById("co-name").value.trim() || "(Seu nome)";
+        const phone = document.getElementById("co-phone").value.trim() || "(Seu WhatsApp)";
+        const street = document.getElementById("co-street").value.trim();
+        const num = document.getElementById("co-number").value.trim();
+        const district = document.getElementById("co-district").value.trim();
+        const comp = document.getElementById("co-comp").value.trim();
+        const city = document.getElementById("co-city").value.trim();
+        const cep = document.getElementById("co-cep").value.trim();
+        const change = document.getElementById("co-change").value.trim();
+        const notes = document.getElementById("co-notes").value.trim();
+
+        const lines = [
+          `*Novo Pedido — ${config.storeName}*`,
+          `Código: #${code}`,
+          `━━━━━━━━━━━━━━━━`,
+          `*Itens selecionados:*`
+        ];
+
+        cart.forEach(item => {
+          const p = getProduct(item.productId);
+          if (!p) return;
+          lines.push(`• ${item.qty}x ${p.name} — _${item.shadeName}_ (${fmtBRL(p.price * item.qty)})`);
+        });
+
+        lines.push(`━━━━━━━━━━━━━━━━`);
+        lines.push(`Subtotal: ${fmtBRL(subtotal)}`);
+        if (discount > 0 && activeCoupon) lines.push(`Desconto (${activeCoupon}): -${fmtBRL(discount)}`);
+        lines.push(`Entrega: ${deliveryMode === "retirada" ? "Retirada na loja (Grátis)" : (shipping === 0 ? "Grátis" : fmtBRL(shipping))}`);
+        lines.push(`*Total: ${fmtBRL(total)}*`);
+        lines.push(``);
+        lines.push(`*Dados da cliente:*`);
+        lines.push(`Nome: ${name}`);
+        lines.push(`WhatsApp: ${phone}`);
+
+        if (deliveryMode === "entrega") {
+          const addr = [
+            street ? `${street}${num ? ", nº " + num : ""}` : "(Endereço não informado)",
+            comp,
+            district,
+            city,
+            cep ? `CEP ${cep}` : ""
+          ].filter(Boolean).join(" — ");
+          lines.push(`Recebimento: Entrega`);
+          lines.push(`Endereço: ${addr}`);
+        } else {
+          lines.push(`Recebimento: Retirada na loja`);
+        }
+
+        lines.push(`Pagamento: ${paymentMethod}${paymentMethod === "Dinheiro" && change ? ` (Troco para: ${change})` : ""}`);
+        if (notes) lines.push(`Observações: ${notes}`);
+        lines.push(``);
+        lines.push(`Aguardo confirmação para finalizar!`);
+
+        return lines.join("\n");
+      }
+
+      function updateWhatsAppPreview() {
+        document.getElementById("wa-message-preview").textContent = buildOrderMessage(previewCode);
+      }
+
+      function openCheckout() {
+        if (!cart.length) return;
+        closeCart();
+        previewCode = buildOrderCode();
+        document.getElementById("co-body-form").classList.remove("hidden");
+        document.getElementById("co-body-success").classList.add("hidden");
+        document.getElementById("co-error").classList.add("hidden");
+        updateWhatsAppPreview();
+        document.getElementById("checkout-modal").classList.remove("hidden");
+      }
+
+      function closeCheckout() {
+        document.getElementById("checkout-modal").classList.add("hidden");
+      }
+
+      function submitOrderToWhatsApp() {
+        const errBox = document.getElementById("co-error");
+        const name = document.getElementById("co-name").value.trim();
+        const phone = document.getElementById("co-phone").value.trim();
+        const street = document.getElementById("co-street").value.trim();
+        const num = document.getElementById("co-number").value.trim();
+        const district = document.getElementById("co-district").value.trim();
+
+        const missing = [];
+        if (!name) missing.push("nome completo");
+        if (phone.replace(/\D/g, "").length < 10) missing.push("WhatsApp válido");
+        if (deliveryMode === "entrega") {
+          if (!street) missing.push("rua/avenida");
+          if (!num) missing.push("número");
+          if (!district) missing.push("bairro");
+        }
+
+        if (missing.length) {
+          errBox.textContent = `Preencha os campos obrigatórios: ${missing.join(", ")}.`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+
+        const { total } = calcTotals(deliveryMode);
+        const msg = buildOrderMessage(previewCode);
+        const waUrl = buildWhatsAppURL(msg);
+
+        const orderRecord = {
+          code: previewCode,
+          date: new Date().toISOString(),
+          customerName: name,
+          deliveryMode,
+          paymentMethod,
+          total,
+          storePhone: config.storePhone,
+          message: msg,
+          items: cart.map(i => ({ ...i }))
+        };
+        orders.unshift(orderRecord);
+        if (orders.length > 20) orders = orders.slice(0, 20);
+        saveJSON(STORAGE_KEYS.orders, orders);
+        lastGeneratedOrder = orderRecord;
+        updateOrdersBadge();
+
+        // Populate confirmation view
+        document.getElementById("success-order-id").textContent = `#${previewCode}`;
+        document.getElementById("success-order-total").textContent = fmtBRL(total);
+        document.getElementById("success-order-pay").textContent = paymentMethod;
+        document.getElementById("success-order-phone").textContent = formatPhonePretty(config.storePhone);
+        document.getElementById("success-wa-link").href = waUrl;
+        document.getElementById("co-body-form").classList.add("hidden");
+        document.getElementById("co-body-success").classList.remove("hidden");
+
+        // Clear cart after registering order
+        cart = [];
+        activeCoupon = null;
+        saveJSON(STORAGE_KEYS.coupon, null);
+        persistCart();
+
+        // Redirect/open WhatsApp in a new tab
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+
+      // ===== ORDER HISTORY =====
+      function updateOrdersBadge() {
+        const b = document.getElementById("orders-badge");
+        if (orders.length > 0) {
+          b.textContent = orders.length;
+          b.classList.remove("hidden");
+        } else b.classList.add("hidden");
+      }
+
+      function openOrdersModal() {
+        const wrap = document.getElementById("orders-list");
+        if (!orders.length) {
+          wrap.innerHTML = `<div class="text-center py-10 text-xs sm:text-sm text-[var(--muted-foreground)]">Nenhum pedido realizado ainda. Quando você finalizar um pedido, ele ficará salvo aqui.</div>`;
+        } else {
+          wrap.innerHTML = orders.map((o, idx) => {
+            const dt = new Date(o.date).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+            const itemsSummary = o.items.map(i => {
+              const p = getProduct(i.productId);
+              return `${i.qty}x ${p ? p.name : i.productId} (${i.shadeName})`;
+            }).join(", ");
+            return `
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-xs font-bold text-rosewood">#${escapeHTML(o.code)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)] ml-2">${dt}</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[#16a34a]/15 text-[#16a34a]">Enviado</span>
+                </div>
+                <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHTML(itemsSummary)}</p>
+                <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
+                  <span class="text-xs font-semibold tabular-nums">${fmtBRL(o.total)} • ${escapeHTML(o.paymentMethod)}</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-reorder="${idx}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#a64d5e] transition">Refazer</button>
+                    <a href="${buildWhatsAppURL(o.message, o.storePhone)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold btn-whatsapp transition">Reenviar</a>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          wrap.querySelectorAll("[data-reorder]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const o = orders[Number(btn.dataset.reorder)];
+              o.items.forEach(item => addToCart(item.productId, item.shadeName, item.shadeColor, item.qty));
+              document.getElementById("orders-modal").classList.add("hidden");
+              openCart();
+            });
+          });
+        }
+        document.getElementById("orders-modal").classList.remove("hidden");
+      }
+
+      // ===== SETTINGS MODAL =====
+      function openSettings() {
+        document.getElementById("cfg-name").value = config.storeName;
+        document.getElementById("cfg-phone").value = config.storePhone;
+        document.getElementById("cfg-shipping").value = config.shippingFee;
+        document.getElementById("cfg-free").value = config.freeShippingMin;
+        document.getElementById("settings-modal").classList.remove("hidden");
+      }
+
+      // ===== BIND EVENTS =====
+      document.getElementById("btn-open-cart").addEventListener("click", openCart);
+      document.getElementById("btn-mobile-bag").addEventListener("click", openCart);
+      document.getElementById("btn-close-cart").addEventListener("click", closeCart);
+      document.getElementById("cart-backdrop").addEventListener("click", closeCart);
+
+      document.getElementById("btn-clear-cart").addEventListener("click", () => {
+        cart = [];
+        persistCart();
+        showToast("Sacola esvaziada");
+      });
+
+      document.getElementById("coupon-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("coupon-input").value.trim().toUpperCase();
+        if (!code) return;
+        if (COUPONS[code]) {
+          activeCoupon = code;
+          saveJSON(STORAGE_KEYS.coupon, code);
+          document.getElementById("coupon-input").value = "";
+          renderCartUI();
+          showToast(`Cupom ${code} aplicado!`, "success");
+        } else {
+          showToast("Cupom inválido. Tente BEMVINDA10", "error");
+        }
+      });
+
+      document.getElementById("btn-go-checkout").addEventListener("click", openCheckout);
+      document.getElementById("btn-close-co").addEventListener("click", closeCheckout);
+
+      document.getElementById("btn-hero-wa").addEventListener("click", () => {
+        const msg = `Olá, ${config.storeName}! Gostaria de tirar uma dúvida sobre os tons de maquiagem.`;
+        window.open(buildWhatsAppURL(msg), "_blank", "noopener,noreferrer");
+      });
+
+      // Search & Sort
+      const searchInput = document.getElementById("search-input");
+      const searchClear = document.getElementById("search-clear");
+      searchInput.addEventListener("input", () => {
+        searchTerm = searchInput.value;
+        searchClear.classList.toggle("hidden", !searchTerm);
+        renderProducts();
+      });
+      searchClear.addEventListener("click", () => {
+        searchTerm = "";
+        searchInput.value = "";
+        searchClear.classList.add("hidden");
+        renderProducts();
+      });
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        sortBy = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("btn-reset-filters").addEventListener("click", () => {
+        activeCategory = "Todos";
+        searchTerm = "";
+        searchInput.value = "";
+        searchClear.classList.add("hidden");
+        renderCategories();
+        renderProducts();
+      });
+
+      // Product modal controls
+      document.getElementById("btn-close-pm").addEventListener("click", closeProductModal);
+      document.getElementById("product-modal").addEventListener("click", (e) => { if (e.target.id === "product-modal") closeProductModal(); });
+      document.getElementById("pm-qty-minus").addEventListener("click", () => {
+        pmQty = Math.max(1, pmQty - 1);
+        document.getElementById("pm-qty-val").textContent = pmQty;
+      });
+      document.getElementById("pm-qty-plus").addEventListener("click", () => {
+        pmQty = Math.min(20, pmQty + 1);
+        document.getElementById("pm-qty-val").textContent = pmQty;
+      });
+      document.getElementById("pm-add-btn").addEventListener("click", () => {
+        const p = getProduct(pmProductId);
+        const shade = p.shades[selectedShades[p.id] || 0];
+        addToCart(p.id, shade.name, shade.color, pmQty);
+        closeProductModal();
+        openCart();
+      });
+
+      // Checkout controls & live preview
+      document.querySelectorAll(".delivery-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          deliveryMode = btn.dataset.delivery;
+          document.querySelectorAll(".delivery-tab").forEach(b => {
+            const active = b.dataset.delivery === deliveryMode;
+            b.className = `delivery-tab py-2 px-3 rounded-lg text-xs font-semibold transition ${active ? "accent-rosewood" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+          });
+          document.getElementById("co-address-fields").classList.toggle("hidden", deliveryMode !== "entrega");
+          document.getElementById("co-pickup-note").classList.toggle("hidden", deliveryMode !== "retirada");
+          updateWhatsAppPreview();
+        });
+      });
+
+      document.querySelectorAll(".pay-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          paymentMethod = btn.dataset.pay;
+          document.querySelectorAll(".pay-tab").forEach(b => {
+            const active = b.dataset.pay === paymentMethod;
+            b.className = `pay-tab py-2.5 px-2 rounded-xl text-xs font-semibold border transition ${
+              active ? "border-[#a64d5e] bg-rosewood-soft text-rosewood" : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            }`;
+          });
+          document.getElementById("co-change-wrap").classList.toggle("hidden", paymentMethod !== "Dinheiro");
+          updateWhatsAppPreview();
+        });
+      });
+
+      document.getElementById("co-phone").addEventListener("input", (e) => {
+        e.target.value = maskBRPhone(e.target.value);
+        updateWhatsAppPreview();
+      });
+      document.getElementById("co-cep").addEventListener("input", (e) => {
+        e.target.value = maskCEP(e.target.value);
+        updateWhatsAppPreview();
+      });
+      ["co-name","co-street","co-number","co-district","co-comp","co-city","co-change","co-notes"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateWhatsAppPreview);
+      });
+
+      document.getElementById("btn-submit-whatsapp").addEventListener("click", submitOrderToWhatsApp);
+      document.getElementById("btn-copy-preview").addEventListener("click", () => copyText(buildOrderMessage(previewCode)));
+      document.getElementById("btn-copy-success").addEventListener("click", () => lastGeneratedOrder && copyText(lastGeneratedOrder.message));
+      document.getElementById("btn-done-shopping").addEventListener("click", closeCheckout);
+
+      // Orders modal
+      document.getElementById("btn-open-orders").addEventListener("click", openOrdersModal);
+      document.getElementById("btn-close-orders").addEventListener("click", () => document.getElementById("orders-modal").classList.add("hidden"));
+      document.getElementById("orders-modal").addEventListener("click", (e) => { if (e.target.id === "orders-modal") e.target.classList.add("hidden"); });
+
+      // Settings modal
+      document.getElementById("btn-open-settings").addEventListener("click", openSettings);
+      document.getElementById("btn-footer-settings").addEventListener("click", openSettings);
+      document.getElementById("btn-close-settings").addEventListener("click", () => document.getElementById("settings-modal").classList.add("hidden"));
+      document.getElementById("settings-modal").addEventListener("click", (e) => { if (e.target.id === "settings-modal") e.target.classList.add("hidden"); });
+      document.getElementById("settings-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cleanedPhone = document.getElementById("cfg-phone").value.replace(/\D/g, "");
+        if (cleanedPhone.length < 10) { showToast("Informe um número válido com DDD", "error"); return; }
+        config = {
+          storeName: document.getElementById("cfg-name").value.trim() || DEFAULT_CONFIG.storeName,
+          storePhone: cleanedPhone,
+          shippingFee: Math.max(0, Number(document.getElementById("cfg-shipping").value) || 0),
+          freeShippingMin: Math.max(0, Number(document.getElementById("cfg-free").value) || 0)
+        };
+        saveJSON(STORAGE_KEYS.config, config);
+        applyBranding();
+        renderCartUI();
+        updateWhatsAppPreview();
+        document.getElementById("settings-modal").classList.add("hidden");
+        showToast("Configurações salvas!", "success");
+      });
+      document.getElementById("btn-reset-settings").addEventListener("click", () => {
+        config = { ...DEFAULT_CONFIG };
+        saveJSON(STORAGE_KEYS.config, config);
+        applyBranding();
+        renderCartUI();
+        openSettings();
+        showToast("Padrões restaurados");
+      });
+
+      // ESC closes active overlays
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        closeProductModal();
+        closeCheckout();
+        closeCart();
+        document.getElementById("orders-modal").classList.add("hidden");
+        document.getElementById("settings-modal").classList.add("hidden");
+      });
+
+      // ===== INIT =====
+      applyBranding();
+      renderCategories();
+      renderProducts();
+      renderCartUI();
+    })();
+  </script>
+</body>
+</html>
